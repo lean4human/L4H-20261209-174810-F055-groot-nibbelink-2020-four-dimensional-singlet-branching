@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "There is no finite group $H$ with a complex representation $D\\colon H\\to\\mathrm{GL}_4(\\mathbb C)$ satisfying all three conditions below.",
+      "id": "finite-group-and-complex-dimension-four",
+      "lean_fragment": "def wishpool_target_prop : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $\\det D(h)=1$ for every $h\\in H$.",
+      "id": "pointwise-determinant-one",
+      "lean_fragment": "∀ (H : Type) [Group H] [Fintype H] (D : H →* Matrix (Fin 4) (Fin 4) ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $D$ has no trivial $H$-singlet, so the only vector fixed by every $D(h)$ is $0$.",
+      "id": "no-global-trivial-singlet",
+      "lean_fragment": "(∀ h, (D h).det = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "3. For every cyclic subgroup $K\\le H$, the restriction of $D$ to $K$ has a trivial $K$-singlet. Thus there is a nonzero vector $v_K\\in\\mathbb C^4$ with $D(k)v_K=v_K$ for every $k\\in K$.",
+      "id": "each-cyclic-subgroup-has-a-trivial-singlet",
+      "lean_fragment": "(∀ v : Fin 4 → ℂ, (∀ h, D h *ᵥ v = v) → v = 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There is no finite group $H$ with a complex representation $D\\colon H\\to\\mathrm{GL}_4(\\mathbb C)$ satisfying all three conditions below.\n\n1. $\\det D(h)=1$ for every $h\\in H$.\n2. $D$ has no trivial $H$-singlet, so the only vector fixed by every $D(h)$ is $0$.\n3. For every cyclic subgroup $K\\le H$, the restriction of $D$ to $K$ has a trivial $K$-singlet. Thus there is a nonzero vector $v_K\\in\\mathbb C^4$ with $D(k)v_K=v_K$ for every $k\\in K$.",
+      "id": "simultaneous-conditions-are-impossible",
+      "lean_fragment": "  ∀ (H : Type) [Group H] [Fintype H] (D : H →* Matrix (Fin 4) (Fin 4) ℂ),\n    (∀ h, (D h).det = 1) →\n    (∀ v : Fin 4 → ℂ, (∀ h, D h *ᵥ v = v) → v = 0) →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6b2f90bc4955abda3697b1d0a564b7fa6ae4ed1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the finite-group question through the determinant and fixed vectors of a four-dimensional complex action. It states the incompatibility of the three conditions.",
+      "credit": "Stefan Groot Nibbelink, Orestis Loukas, Andreas Mütter, Erik Parr and Patrick K. S. Vaudrevange posed Conjecture 1 and reported finite checks in §4.4 of arXiv:1710.09237v1. TrureTuring supplies the full formal proof at the fixed revision.",
+      "motivation": "The authors compare a Killing spinor preserved by each cyclic twist with a spinor invariant under the whole point group. The conjecture asks whether local witnesses force a global witness in dimension four.",
+      "statement": "There is no finite group $H$ with a complex representation $D\\colon H\\to\\mathrm{GL}_4(\\mathbb C)$ satisfying all three conditions below.\n\n1. $\\det D(h)=1$ for every $h\\in H$.\n2. $D$ has no trivial $H$-singlet, so the only vector fixed by every $D(h)$ is $0$.\n3. For every cyclic subgroup $K\\le H$, the restriction of $D$ to $K$ has a trivial $K$-singlet. Thus there is a nonzero vector $v_K\\in\\mathbb C^4$ with $D(k)v_K=v_K$ for every $k\\in K$.",
+      "title": "Groot Nibbelink et al.’s conjecture on cyclic singlets in four-dimensional representations"
+    },
+    "zh": {
+      "contribution": "Lean 用四维复矩阵表示的行列式与不变向量表达原文猜想，断言原文列出的三个条件无法同时成立。",
+      "credit": "Stefan Groot Nibbelink、Orestis Loukas、Andreas Mütter、Erik Parr 和 Patrick K. S. Vaudrevange 在 2017 年预印本第 4.4 节提出猜想 1 并报告有限核验。全称命题的形式化证明归于所登记的 TrureTuring 声明。",
+      "motivation": "作者比较各循环扭曲分别保持的 Killing 旋量与整个点群共同保持的旋量。猜想询问四维行列式为一的表示中，各循环子群的不变向量能否保证全群存在不变向量。",
+      "statement": "不存在有限群 $H$ 及其复表示 $D\\colon H\\to\\mathrm{GL}_4(\\mathbb C)$ 同时满足以下三个条件。\n\n1. 对每个 $h\\in H$，都有 $\\det D(h)=1$。\n2. $D$ 不含 $H$ 的平凡单态，即唯一被所有 $D(h)$ 固定的向量是 $0$。\n3. 对每个循环子群 $K\\le H$，$D$ 限制到 $K$ 后都含有 $K$ 的平凡单态。也就是说，存在非零向量 $v_K\\in\\mathbb C^4$，对每个 $k\\in K$ 都有 $D(k)v_K=v_K$。",
+      "title": "Groot Nibbelink 等人关于四维表示中循环子群平凡单态的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-174810-F055-groot-nibbelink-2020-four-dimensional-singlet-branching",
+  "review_scope": {
+    "boundary_cases": "The trivial subgroup fixes every vector. A cyclic H is itself among the tested subgroups. Section 5.5 and Appendix D report counterexamples after dropping the dimension and determinant restrictions, respectively.",
+    "correspondence": {
+      "conclusion": "It is false that every cyclic subgroup fixes a nonzero vector under the two antecedents. This is the paper’s nonexistence direction.",
+      "correspondence": "The group and representation are universal binders, conditions (i) and (ii) are antecedents, and condition (iii) is negated. The local witness follows the subgroup choice and precedes the quantification over its elements.",
+      "definitions": "By §3.2 equation (20) and §4.2 equations (25) through (27), a trivial singlet corresponds to a nonzero fixed vector for the relevant group. Lean realizes the action by complex matrices.",
+      "hypotheses": "The group is finite and its complex representation is four-dimensional. The implication assumes determinant one on every element and zero full-group fixed space.",
+      "reviewer": "site-review-vsae4IG-NRmKeqzH5NDphV5H7ikz2BRnZYgawsI6aQs",
+      "scope": "The conjecture quantifies over all finite groups and allows reducible and nonfaithful representations. Crystallographic constraints and the former enumeration bounds describe the earlier applications and tests.",
+      "source_statement": "Conjecture 1 on printed page 15 of arXiv:1710.09237v1 rules out a finite group with a four-dimensional representation satisfying the three numbered conditions simultaneously."
+    },
+    "dependencies": "The target uses its three Mathlib imports. Invariance in equation (20) and the singlet interpretation in §4.2 justify the translation. The fixed TrureTuring result proves the corresponding proposition.",
+    "domains": "The target uses a finite group H, a homomorphism into matrices indexed by Fin 4 over the complex numbers, and column vectors Fin 4 → ℂ. Every finite group has a carrier model in the chosen universe.",
+    "nonvacuity": "The order-two action by minus the identity in dimension four meets the determinant and global fixed-space antecedents. The trivial representation meets the determinant and all cyclic fixed-vector conditions.",
+    "preparer": "site-publication-e6b2f90bc4955abda3697b1d0a564b7fa6ae4ed1",
+    "reviewer": "site-review-vsae4IG-NRmKeqzH5NDphV5H7ikz2BRnZYgawsI6aQs",
+    "source_sha256": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22",
+    "target_digest": "63420ab10427b69917855ba0ead93227d7e5aa01052fe5349e51b5768d15a18c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefan Groot Nibbelink",
+      "Orestis Loukas",
+      "Andreas Mütter",
+      "Erik Parr",
+      "Patrick K. S. Vaudrevange"
+    ],
+    "locator": "§4.4, Conjecture 1, printed p. 15 (PDF p. 16).",
+    "path": "README.md",
+    "prior_credit": "The authors stated Conjecture 1 and reported finite checks in §4.4. TrureTuring proves it for every finite group in D5.S3.Quantum.Algebra.FourDimensionalSingletBranching.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+    "revision": "e6b2f90bc4955abda3697b1d0a564b7fa6ae4ed1",
+    "sha256": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22"
+  },
+  "source_digest": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22",
+  "sources": {
+    "README.md": {
+      "sha256": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv\nimport Mathlib.LinearAlgebra.Trace\nimport Mathlib.Data.Complex.Basic\n\nopen Matrix\n\n/-- Conjecture 1 of arXiv:1710.09237v1, stated in terms of fixed vectors. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (H : Type) [Group H] [Fintype H] (D : H →* Matrix (Fin 4) (Fin 4) ℂ),\n    (∀ h, (D h).det = 1) →\n    (∀ v : Fin 4 → ℂ, (∀ h, D h *ᵥ v = v) → v = 0) →\n    ¬ ∀ K : Subgroup H, IsCyclic K → ∃ v : Fin 4 → ℂ, v ≠ 0 ∧ ∀ k ∈ K, D k *ᵥ v = v\n",
+    "state": "preparing",
+    "target_digest": "63420ab10427b69917855ba0ead93227d7e5aa01052fe5349e51b5768d15a18c"
+  },
+  "target_id": "proposition"
+}

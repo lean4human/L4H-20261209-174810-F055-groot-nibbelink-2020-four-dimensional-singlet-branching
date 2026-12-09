@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A finite group in any universe has a finite carrier model with the group structure transported along a bijection. The trivial group is included.",
+      "clause": "finite-group-and-complex-dimension-four",
+      "conclusion": "The opening rules out an H and D satisfying all three numbered conditions together. The two binders give the universal scope of that incompatibility.",
+      "definitions": "The monoid homomorphism sends the inverse of a group element to a two-sided matrix inverse. Fin 4 gives four coordinates over the complex numbers.",
+      "dependencies": "Choosing a basis realizes any four-dimensional complex action as such a matrix homomorphism. The target uses only its three listed Mathlib imports.",
+      "hypotheses": "Group and Fintype supply the group and its finite enumeration. The homomorphism supplies the representation laws. Reducible and nonfaithful representations are allowed.",
+      "nonvacuity": "Every finite group has a trivial four-dimensional complex representation. An order-two group also acts by sending its generator to minus the four-dimensional identity.",
+      "quantifiers": "The statement ranges over every finite group and then every four-dimensional complex representation of that group, in the order of the two Lean binders.",
+      "scope_and_credit": "The five source authors state the unrestricted conjecture in §4.4. CARAT and SmallGroups describe their tests, and the conjecture includes every finite group.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the group identity the equation holds because D is unital. Averaging a Hermitian form gives an invariant form for finite H, and change of basis preserves determinants.",
+      "clause": "pointwise-determinant-one",
+      "conclusion": "The determinant premise contributes the first of the three conditions whose simultaneous realization the conjecture rules out.",
+      "definitions": "The determinant is the ordinary complex determinant of the four-dimensional action matrix. The value 1 is the complex multiplicative identity.",
+      "dependencies": "The equation uses the determinant of the matrix representing h. Appendix D exhibits a counterexample to the variant with this premise removed.",
+      "hypotheses": "Condition (i) is the first antecedent. Determinant one applies pointwise to the action matrices of the same D throughout the proposition.",
+      "nonvacuity": "The trivial four-dimensional action satisfies the premise, as does the order-two action with generator equal to minus the identity in dimension four.",
+      "quantifiers": "Every h in H satisfies the determinant equation, with H already bound by the outer universal. The Lean h ranges over the whole group.",
+      "scope_and_credit": "Condition (i) belongs to the original conjecture in §4.4. The crystallographic condition in §4.1 equation (24) belongs to the earlier toroidal analysis.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector is always invariant. For the trivial group the whole four-dimensional space is invariant, so condition (ii) fails.",
+      "clause": "no-global-trivial-singlet",
+      "conclusion": "The frozen clause translates absence of a trivial H-singlet into the assertion that every globally invariant vector is the zero vector.",
+      "definitions": "A nonzero fixed vector spans a trivial one-dimensional subrepresentation. Finite complex representations are completely reducible, so this realizes a trivial constituent.",
+      "dependencies": "Equation (20) applied to the full group gives the invariant-vector equation. Section 4.2 equation (27) gives the full-group trivial-singlet multiplicity.",
+      "hypotheses": "Condition (ii) requires a zero fixed subspace for the full-group action. It keeps the same representation and coexists with the determinant premise in the antecedents.",
+      "nonvacuity": "In the order-two action by minus the identity, invariance under the generator forces a vector to be zero over the complex numbers. The action also has determinant one.",
+      "quantifiers": "For every vector v, if all h in H fix that same v then v is zero. The group-element universal lies inside the implication for v.",
+      "scope_and_credit": "Condition (ii) is stated by the five authors in §4.4, and they use global Killing spinors to motivate this representation-theoretic condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trivial subgroup fixes every vector. If H is cyclic, the universal includes K equal to H, so its witness would violate condition (ii).",
+      "clause": "each-cyclic-subgroup-has-a-trivial-singlet",
+      "conclusion": "The inner universal expresses condition (iii). The target negates that entire universal after assuming pointwise determinant one and zero global fixed space.",
+      "definitions": "Restriction to K uses the same matrices D k, with k in K. A nonzero vector fixed by every such matrix spans a trivial line for the restricted action.",
+      "dependencies": "Equation (20) uses simultaneous invariance under the subgroup. Equation (26) treats a subgroup generated by one element, whose powers preserve its fixed vectors.",
+      "hypotheses": "Cyclicity restricts the subgroup quantifier in condition (iii). Finiteness of H and the four-dimensional complex action are inherited from the opening.",
+      "nonvacuity": "The trivial four-dimensional representation has determinant one and a nonzero fixed vector on every cyclic subgroup, exhibiting the scope of the local condition.",
+      "quantifiers": "For each cyclic K there exists a witness v. The witness can change with K, and the same v is tested against every k of the chosen K.",
+      "scope_and_credit": "Condition (iii) belongs to the source authors. Their broader physical discussion concerns local Killing spinors for twisted sectors, and the conjecture is stated for cyclic subgroups.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For cyclic H the instance K equal to H suffices. The source gives counterexamples to the variants in dimension five and with the determinant condition removed.",
+      "clause": "simultaneous-conditions-are-impossible",
+      "conclusion": "The positive proof establishes the original nonexistence direction. Classically it gives a cyclic subgroup with zero fixed space whenever the antecedents hold.",
+      "definitions": "The full-group fixed space and each restricted fixed space are taken for one action on the same four-dimensional complex vector space.",
+      "dependencies": "Equations (20) and (25) through (27) give the fixed-space correspondence. The fixed TrureTuring claim has the same Lean body, and result proves it.",
+      "hypotheses": "Conditions (i) and (ii) are the two antecedents and all of condition (iii) is under negation. Together these express the original nonexistence claim.",
+      "nonvacuity": "The order-two action by minus the four-dimensional identity meets both antecedents and has zero fixed space on its full cyclic subgroup.",
+      "quantifiers": "For all finite H and all D, the first two conditions imply the negation of the universal assertion that every cyclic K has a nonzero fixed vector.",
+      "scope_and_credit": "The five preprint authors posed the conjecture and reported finite checks. The full affirmative formal proof is credited to the registered TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4cd64d37b5cffb45488512d1b741cae4b8cbeb3ca5be1c2b3ab1da3fc972f16d",
+  "repository": "lean4human/L4H-20261209-174810-F055-groot-nibbelink-2020-four-dimensional-singlet-branching",
+  "reviewer_operation": "site-review-vsae4IG-NRmKeqzH5NDphV5H7ikz2BRnZYgawsI6aQs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the finite-group and four-dimensional complex representation scope, each of the three numbered conditions, and their simultaneous nonexistence. Conjecture 1 on printed page 15 gives the same scope and direction. Equations (20) and (25) through (27) explain the fixed-vector translation. The corresponding Target binders, determinant premise, global fixed-space premise, and negated universal cyclic-subgroup witness account for the full conjecture. The preprint reports finite checks and leaves the full conjecture open.",
+  "source_digest": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22",
+  "target_id": "proposition"
+}

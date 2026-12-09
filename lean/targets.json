@@ -24,6 +24,30 @@
           "value": "该猜想断言，对四维行列式为一的表示，若每个循环子群各自都有非零不变向量，则整个群也有非零不变向量。这是作者比较杂化弦轨形上局部与全局 Killing 旋量时提出的表示论问题。"
         }
       },
+      "review": {
+        "boundary_cases": "The trivial subgroup fixes every vector. A cyclic H is itself among the tested subgroups. Section 5.5 and Appendix D report counterexamples after dropping the dimension and determinant restrictions, respectively.",
+        "correspondence": {
+          "conclusion": "It is false that every cyclic subgroup fixes a nonzero vector under the two antecedents. This is the paper’s nonexistence direction.",
+          "correspondence": "The group and representation are universal binders, conditions (i) and (ii) are antecedents, and condition (iii) is negated. The local witness follows the subgroup choice and precedes the quantification over its elements.",
+          "definitions": "By §3.2 equation (20) and §4.2 equations (25) through (27), a trivial singlet corresponds to a nonzero fixed vector for the relevant group. Lean realizes the action by complex matrices.",
+          "hypotheses": "The group is finite and its complex representation is four-dimensional. The implication assumes determinant one on every element and zero full-group fixed space.",
+          "reviewer": "site-review-vsae4IG-NRmKeqzH5NDphV5H7ikz2BRnZYgawsI6aQs",
+          "scope": "The conjecture quantifies over all finite groups and allows reducible and nonfaithful representations. Crystallographic constraints and the former enumeration bounds describe the earlier applications and tests.",
+          "source_statement": "Conjecture 1 on printed page 15 of arXiv:1710.09237v1 rules out a finite group with a four-dimensional representation satisfying the three numbered conditions simultaneously."
+        },
+        "dependencies": "The target uses its three Mathlib imports. Invariance in equation (20) and the singlet interpretation in §4.2 justify the translation. The fixed TrureTuring result proves the corresponding proposition.",
+        "domains": "The target uses a finite group H, a homomorphism into matrices indexed by Fin 4 over the complex numbers, and column vectors Fin 4 → ℂ. Every finite group has a carrier model in the chosen universe.",
+        "evidence": {
+          "audit_sha256": "4d2d846d86921dd0770c61cfe4a21651a94f590fd33b0dcf8c4dbb6d5ec3bb59",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4cd64d37b5cffb45488512d1b741cae4b8cbeb3ca5be1c2b3ab1da3fc972f16d"
+        },
+        "nonvacuity": "The order-two action by minus the identity in dimension four meets the determinant and global fixed-space antecedents. The trivial representation meets the determinant and all cyclic fixed-vector conditions.",
+        "preparer": "site-publication-e6b2f90bc4955abda3697b1d0a564b7fa6ae4ed1",
+        "reviewer": "site-review-vsae4IG-NRmKeqzH5NDphV5H7ikz2BRnZYgawsI6aQs",
+        "source_sha256": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22",
+        "target_digest": "63420ab10427b69917855ba0ead93227d7e5aa01052fe5349e51b5768d15a18c"
+      },
       "source": {
         "authors": [
           "Stefan Groot Nibbelink",
@@ -38,7 +62,7 @@
         "revision": "e6b2f90bc4955abda3697b1d0a564b7fa6ae4ed1",
         "sha256": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "63420ab10427b69917855ba0ead93227d7e5aa01052fe5349e51b5768d15a18c"
     }
   }
