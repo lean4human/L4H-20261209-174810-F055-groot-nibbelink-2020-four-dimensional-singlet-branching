@@ -9,5 +9,37 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-174810-F055-groot-nibbelink-2020-four-dimensional-singlet-branching",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "There is no finite group $H$ with a complex representation $D\\colon H\\to\\mathrm{GL}_4(\\mathbb C)$ satisfying all three conditions below.\n\n1. $\\det D(h)=1$ for every $h\\in H$.\n2. $D$ has no trivial $H$-singlet, so the only vector fixed by every $D(h)$ is $0$.\n3. For every cyclic subgroup $K\\le H$, the restriction of $D$ to $K$ has a trivial $K$-singlet. Thus there is a nonzero vector $v_K\\in\\mathbb C^4$ with $D(k)v_K=v_K$ for every $k\\in K$.",
+          "title": "Groot Nibbelink et al.’s conjecture on cyclic singlets in four-dimensional representations",
+          "value": "The conjecture says that a four-dimensional determinant-one representation with a nonzero fixed vector on each cyclic subgroup has a nonzero fixed vector for the full group. This is the representation-theoretic question behind the authors’ comparison of local and global Killing spinors on heterotic orbifolds."
+        },
+        "zh": {
+          "statement": "不存在有限群 $H$ 及其复表示 $D\\colon H\\to\\mathrm{GL}_4(\\mathbb C)$ 同时满足以下三个条件。\n\n1. 对每个 $h\\in H$，都有 $\\det D(h)=1$。\n2. $D$ 不含 $H$ 的平凡单态，即唯一被所有 $D(h)$ 固定的向量是 $0$。\n3. 对每个循环子群 $K\\le H$，$D$ 限制到 $K$ 后都含有 $K$ 的平凡单态。也就是说，存在非零向量 $v_K\\in\\mathbb C^4$，对每个 $k\\in K$ 都有 $D(k)v_K=v_K$。",
+          "title": "Groot Nibbelink 等人关于四维表示中循环子群平凡单态的猜想",
+          "value": "该猜想断言，对四维行列式为一的表示，若每个循环子群各自都有非零不变向量，则整个群也有非零不变向量。这是作者比较杂化弦轨形上局部与全局 Killing 旋量时提出的表示论问题。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Stefan Groot Nibbelink",
+          "Orestis Loukas",
+          "Andreas Mütter",
+          "Erik Parr",
+          "Patrick K. S. Vaudrevange"
+        ],
+        "locator": "§4.4, Conjecture 1, printed p. 15 (PDF p. 16).",
+        "path": "README.md",
+        "prior_credit": "The authors stated Conjecture 1 and reported finite checks in §4.4. TrureTuring proves it for every finite group in D5.S3.Quantum.Algebra.FourDimensionalSingletBranching.result at revision 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5.",
+        "revision": "e6b2f90bc4955abda3697b1d0a564b7fa6ae4ed1",
+        "sha256": "a259ef7f8b1434315d991c498a6688e17cc9dad2b6f9832a61df540f3556ad22"
+      },
+      "state": "preparing",
+      "target_digest": "63420ab10427b69917855ba0ead93227d7e5aa01052fe5349e51b5768d15a18c"
+    }
+  }
 }
